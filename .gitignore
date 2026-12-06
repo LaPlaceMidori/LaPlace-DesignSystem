@@ -1,0 +1,28 @@
+# ==============================================================================
+# LaPlace Design System 3.0 — .gitignore
+# ==============================================================================
+
+# OS & Editor
+.DS_Store
+._*
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+
+# SwiftPM / Apple
+.build/
+.swiftpm/
+Package.resolved
+DerivedData/
+xcuserdata/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+local.properties
+**/build/
+*.aar
+*.jar
+*.class
+*.log

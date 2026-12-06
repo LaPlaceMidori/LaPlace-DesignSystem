@@ -1,0 +1,322 @@
+{
+  "$schema": "https://laplace.app/schemas/design-tokens-3.0.json",
+  "name": "LaPlace Design System",
+  "version": "3.0.0",
+  "codename": "LDS 3.0",
+  "updated": "2026-12-06",
+  "philosophy": {
+    "apple": "macOS 26 Native + Liquid Glass (floating chrome only) + @LPAmbient environment contract",
+    "android": "Android 15 Material 3 Expressive + Tonal surfaces + Pixel hierarchical settings",
+    "suiteRatio": "90% shared geometry, neutral surfaces, motion & interaction grammar + 10% product signature"
+  },
+  "surfaces": {
+    "light": {
+      "name": "Porcelain Light",
+      "canvas": "#F6F7F9",
+      "canvasMacOS": "NSColor.windowBackgroundColor",
+      "raised": "#FFFFFF",
+      "raisedMacOS": "NSColor.controlBackgroundColor",
+      "inset": "#EEF0F4",
+      "insetMacOS": "rgba(0, 0, 0, 0.045)",
+      "elevated": "#E5E8EF",
+      "hover": "rgba(0, 0, 0, 0.06)",
+      "pressed": "rgba(0, 0, 0, 0.11)",
+      "hairline": "#DCE0E8",
+      "hairlineAlpha": "rgba(15, 23, 42, 0.075)",
+      "textPrimary": "#14171F",
+      "textSecondary": "#5B6270",
+      "textTertiary": "#8E95A4"
+    },
+    "dark": {
+      "name": "Slate Dark",
+      "canvas": "#111318",
+      "canvasMacOS": "NSColor.windowBackgroundColor",
+      "raised": "#181B22",
+      "inset": "#21252F",
+      "insetMacOS": "rgba(255, 255, 255, 0.045)",
+      "elevated": "#252A36",
+      "hover": "rgba(255, 255, 255, 0.06)",
+      "pressed": "rgba(255, 255, 255, 0.11)",
+      "hairline": "#2B303C",
+      "hairlineAlpha": "rgba(255, 255, 255, 0.10)",
+      "textPrimary": "#EEF0F6",
+      "textSecondary": "#9CA3B2",
+      "textTertiary": "#697080"
+    },
+    "oled": {
+      "name": "OLED True Black",
+      "canvas": "#000000",
+      "raised": "#101216",
+      "inset": "#181B22",
+      "elevated": "#1D212B",
+      "hover": "rgba(255, 255, 255, 0.07)",
+      "pressed": "rgba(255, 255, 255, 0.13)",
+      "hairline": "#252934",
+      "hairlineAlpha": "rgba(255, 255, 255, 0.14)",
+      "textPrimary": "#F5F6FA",
+      "textSecondary": "#9CA3B2",
+      "textTertiary": "#697080"
+    },
+    "eInk": {
+      "name": "E-Ink Monochrome",
+      "canvas": "#FFFFFF",
+      "raised": "#FFFFFF",
+      "inset": "#F5F5F5",
+      "elevated": "#FFFFFF",
+      "hairline": "#111111",
+      "hairlineWidthApple": 1.0,
+      "hairlineWidthAndroid": 1.25,
+      "textPrimary": "#111111",
+      "textSecondary": "#333333",
+      "textTertiary": "#555555",
+      "reduceMotion": true,
+      "flatChrome": true,
+      "flatDepth": true
+    }
+  },
+  "palette": {
+    "brand": {
+      "inkIndigo": "#4F46E5",
+      "inkViolet": "#8B5CF6",
+      "inkDeep": "#2E2A8F",
+      "defaultBrand": "#5B5BD6"
+    },
+    "accents": [
+      {
+        "key": "indigo",
+        "name": "墨韵靛",
+        "enName": "Ink Indigo",
+        "hex": "#5B5BD6",
+        "signatureFor": "reader"
+      },
+      {
+        "key": "emerald",
+        "name": "翡翠绿",
+        "enName": "Emerald",
+        "hex": "#2E9E83",
+        "signatureFor": "list"
+      },
+      {
+        "key": "blue",
+        "name": "海蓝色",
+        "enName": "Ocean Blue",
+        "hex": "#2563EB",
+        "signatureFor": "drive"
+      },
+      {
+        "key": "amber",
+        "name": "琥珀金",
+        "enName": "Amber Gold",
+        "hex": "#D97706",
+        "signatureFor": "notes"
+      },
+      {
+        "key": "violet",
+        "name": "曜石紫",
+        "enName": "Obsidian Violet",
+        "hex": "#8B5CF6",
+        "signatureFor": "ai"
+      },
+      {
+        "key": "crimson",
+        "name": "绯红色",
+        "enName": "Crimson",
+        "hex": "#E5484D",
+        "signatureFor": null
+      },
+      {
+        "key": "teal",
+        "name": "青碧色",
+        "enName": "Teal",
+        "hex": "#0D9488",
+        "signatureFor": null
+      },
+      {
+        "key": "graphite",
+        "name": "石墨灰",
+        "enName": "Graphite",
+        "hex": "#475569",
+        "signatureFor": null
+      }
+    ],
+    "legacyAccentFallbacks": [
+      "007AFF",
+      ""
+    ],
+    "semantic": {
+      "success": {
+        "light": "#257952",
+        "dark": "#4CD090"
+      },
+      "warning": {
+        "light": "#D97706",
+        "dark": "#F5B841"
+      },
+      "danger": {
+        "light": "#E5484D",
+        "dark": "#F26D72"
+      },
+      "info": {
+        "light": "#2563EB",
+        "dark": "#6CA8FF"
+      }
+    },
+    "highlights": [
+      { "key": "yellow", "name": "黄色", "hex": "#F5D547" },
+      { "key": "green", "name": "绿色", "hex": "#6FCF97" },
+      { "key": "blue", "name": "蓝色", "hex": "#6AA9F5" },
+      { "key": "pink", "name": "粉色", "hex": "#F28DB2" },
+      { "key": "purple", "name": "紫色", "hex": "#B794F4" }
+    ],
+    "chartPalette": [
+      "#5B5BD6",
+      "#2E9E83",
+      "#2563EB",
+      "#D97706",
+      "#E5484D",
+      "#8B5CF6"
+    ],
+    "tagRGBPresets": [
+      "#5B5BD6",
+      "#2E9E83",
+      "#2563EB",
+      "#D97706",
+      "#E5484D",
+      "#8B5CF6",
+      "#EC4899",
+      "#0D9488",
+      "#475569"
+    ],
+    "heatmapOpacities": [0.055, 0.28, 0.52, 0.76, 1.0]
+  },
+  "spacing": {
+    "xxs": 2,
+    "xs": 4,
+    "s": 8,
+    "m": 12,
+    "l": 16,
+    "xl": 24,
+    "xxl": 32,
+    "huge": 48
+  },
+  "radii": {
+    "apple": {
+      "xs": 6,
+      "cover": 7,
+      "chip": 8,
+      "control": 12,
+      "card": 16,
+      "hero": 24,
+      "sheet": 24
+    },
+    "android": {
+      "xs": 6,
+      "cover": 8,
+      "chip": 8,
+      "control": 12,
+      "card": 16,
+      "hero": 20,
+      "sheet": 28
+    }
+  },
+  "widths": {
+    "form": 720,
+    "chat": 760,
+    "reader": 720,
+    "commandPalette": 680,
+    "settingsRail": 188,
+    "sidebarMin": 200,
+    "sidebarIdeal": 232,
+    "sidebarMax": 300,
+    "inspectorMin": 320,
+    "inspectorMax": 360
+  },
+  "typography": {
+    "minimumSize": 11,
+    "apple": {
+      "largeTitle": { "size": 32, "weight": "bold", "tracking": -0.6 },
+      "title": { "size": 22, "weight": "bold", "tracking": -0.3 },
+      "title2": { "size": 18, "weight": "semibold", "tracking": -0.2 },
+      "headline": { "size": 15, "weight": "semibold", "tracking": 0 },
+      "body": { "size": 13.5, "weight": "regular", "tracking": 0 },
+      "callout": { "size": 13, "weight": "regular", "tracking": 0 },
+      "calloutEmphasis": { "size": 13, "weight": "semibold", "tracking": 0 },
+      "caption": { "size": 12, "weight": "regular", "tracking": 0 },
+      "captionEmphasis": { "size": 12, "weight": "medium", "tracking": 0 },
+      "micro": { "size": 11, "weight": "medium", "tracking": 0 }
+    },
+    "android": {
+      "displaySmall": { "size": 34, "lineHeight": 42, "weight": "semibold", "letterSpacing": -0.4 },
+      "headlineLarge": { "size": 32, "lineHeight": 40, "weight": "normal", "letterSpacing": -0.2 },
+      "headlineMedium": { "size": 24, "lineHeight": 32, "weight": "semibold", "letterSpacing": -0.2 },
+      "headlineSmall": { "size": 20, "lineHeight": 28, "weight": "medium", "letterSpacing": 0 },
+      "titleLarge": { "size": 22, "lineHeight": 28, "weight": "normal", "letterSpacing": 0 },
+      "titleMedium": { "size": 16, "lineHeight": 24, "weight": "medium", "letterSpacing": 0.1 },
+      "titleSmall": { "size": 14, "lineHeight": 20, "weight": "medium", "letterSpacing": 0.1 },
+      "bodyLarge": { "size": 16, "lineHeight": 24, "weight": "normal", "letterSpacing": 0 },
+      "bodyMedium": { "size": 14, "lineHeight": 20, "weight": "normal", "letterSpacing": 0 },
+      "bodySmall": { "size": 12, "lineHeight": 16, "weight": "normal", "letterSpacing": 0 },
+      "labelLarge": { "size": 14, "lineHeight": 20, "weight": "medium", "letterSpacing": 0.1 },
+      "labelMedium": { "size": 12, "lineHeight": 16, "weight": "medium", "letterSpacing": 0.2 },
+      "labelSmall": { "size": 11, "lineHeight": 16, "weight": "medium", "letterSpacing": 0.2 }
+    }
+  },
+  "shadows": {
+    "apple": {
+      "hairline": { "ambientRadius": 1, "ambientY": 0, "ambientOpacity": 0.04, "keyRadius": 3, "keyY": 1, "keyOpacity": 0.05 },
+      "card": { "ambientRadius": 2, "ambientY": 0, "ambientOpacity": 0.04, "keyRadius": 12, "keyY": 4, "keyOpacity": 0.07 },
+      "raised": { "ambientRadius": 3, "ambientY": 1, "ambientOpacity": 0.08, "keyRadius": 22, "keyY": 10, "keyOpacity": 0.14 },
+      "floating": { "ambientRadius": 4, "ambientY": 1, "ambientOpacity": 0.10, "keyRadius": 34, "keyY": 16, "keyOpacity": 0.22 },
+      "cover": { "ambientRadius": 1.5, "ambientY": 0.5, "ambientOpacity": 0.20, "keyRadius": 10, "keyY": 5, "keyOpacity": 0.22 }
+    }
+  },
+  "motion": {
+    "smooth": { "duration": 0.35, "curve": "smooth" },
+    "snappy": { "duration": 0.28, "curve": "snappy" },
+    "bouncy": { "duration": 0.45, "curve": "bouncy", "extraBounce": 0.1 },
+    "hover": { "duration": 0.18, "curve": "smooth" },
+    "press": { "duration": 0.14, "curve": "snappy" },
+    "numeric": { "duration": 0.50, "curve": "smooth" }
+  },
+  "shortcuts": {
+    "commandPalette": "Cmd+K",
+    "settings": "Cmd+,",
+    "sync": "Cmd+R",
+    "newPrimaryItem": "Cmd+N",
+    "newCollection": "Cmd+Shift+N",
+    "importDocument": "Cmd+O",
+    "toggleSidebar": "Cmd+\\",
+    "toggleInspector": "Cmd+Option+I",
+    "primaryTabs": "Cmd+1..Cmd+6"
+  },
+  "suiteApps": {
+    "reader": {
+      "id": "reader",
+      "name": "LaPlace Reader",
+      "localizedName": "LaPlace 阅读",
+      "subtitle": "沉浸阅读与知识管理",
+      "urlScheme": "laplace-reader://",
+      "bundleId": "com.laplacereader.app",
+      "androidPackage": "com.laplacereader.android",
+      "accentKey": "indigo",
+      "accentHex": "#5B5BD6",
+      "sfSymbol": "book.closed.fill",
+      "iconGradient": ["#7A5CF5", "#4F46E5", "#1F186E"],
+      "iconAccent": ["#FFC27A", "#FF8A5C", "#FF5C7A"]
+    },
+    "list": {
+      "id": "list",
+      "name": "LaPlace List",
+      "localizedName": "LaPlace 清单",
+      "subtitle": "高效任务与时间规划",
+      "urlScheme": "laplace-list://",
+      "bundleId": "com.laplacelist.macos",
+      "androidPackage": "com.laplacelist.android",
+      "accentKey": "emerald",
+      "accentHex": "#2E9E83",
+      "sfSymbol": "checkmark.circle.fill",
+      "iconGradient": ["#44C8A6", "#2E9E83", "#124F41"],
+      "iconAccent": ["#FFD080", "#FF9A5C", "#F06458"]
+    }
+  }
+}
