@@ -244,6 +244,8 @@ public struct LPAIUserBubble: View {
             Text(text)
                 .font(.system(size: fontSize))
                 .lineSpacing(fontSize * 0.3)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
                 .foregroundStyle(.primary)
                 .textSelection(.enabled)
                 .padding(.horizontal, 14)
@@ -253,10 +255,13 @@ public struct LPAIUserBubble: View {
                         .fill(ambient.eInk ? Color.clear : ambient.accentTintFill)
                 )
                 .overlay {
-                    if ambient.eInk {
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(Color.primary, lineWidth: 1)
-                    }
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .strokeBorder(
+                            ambient.eInk
+                                ? Color.primary
+                                : ambient.accent.opacity(ambient.isDark ? 0.22 : 0.14),
+                            lineWidth: ambient.eInk ? 1 : 0.5
+                        )
                 }
                 .frame(maxWidth: maxWidth, alignment: .trailing)
         }
@@ -376,7 +381,7 @@ public struct LPAIReasoningDisclosure: View {
             if isExpanded {
                 HStack(alignment: .top, spacing: LPTheme.Space.m) {
                     Capsule(style: .continuous)
-                        .fill(Color.primary.opacity(0.14))
+                        .fill(ambient.eInk ? Color.primary.opacity(0.65) : Color.primary.opacity(0.16))
                         .frame(width: 2)
                     Text(text)
                         .font(.system(size: max(12, fontSize - 1.5)))
@@ -456,7 +461,7 @@ public struct LPAIToolStepRow<ExpandedContent: View>: View {
             VStack(spacing: 0) {
                 Rectangle()
                     .fill(railColor)
-                    .frame(width: 1.5, height: 8)
+                    .frame(width: 1.5, height: 10)
                     .opacity(connectsUp ? 1 : 0)
                 statusNode
                     .frame(width: 18, height: 18)

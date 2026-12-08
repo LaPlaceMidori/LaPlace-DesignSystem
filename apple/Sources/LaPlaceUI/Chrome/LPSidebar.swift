@@ -1,5 +1,15 @@
 import SwiftUI
 
+// MARK: - LPSidebarLayout
+
+/// Canonical macOS sidebar geometry shared across all LaPlace desktop applications.
+public enum LPSidebarLayout {
+    public static let minWidth: CGFloat = 216
+    public static let idealWidth: CGFloat = 232
+    public static let maxWidth: CGFloat = 300
+    public static let rowInsets = EdgeInsets(top: 1, leading: 6, bottom: 1, trailing: 6)
+}
+
 // MARK: - LPNavIcon
 
 /// Unified macOS navigation icon: `.medium` weight inactive, `.semibold` when selected,
@@ -340,5 +350,190 @@ public struct LPSidebarSyncCapsule: View {
         .lpAnimation(LPTheme.Motion.hover, value: hovering)
         .help(helpText)
         .accessibilityLabel("\(title)，\(subtitle)")
+    }
+}
+
+// MARK: - LPSidebarEmptyActionRow
+
+/// Quiet inline action row shown inside an expanded but empty sidebar collection section.
+public struct LPSidebarEmptyActionRow: View {
+    public let title: String
+    public let action: () -> Void
+
+    @State private var hovering = false
+    @LPAmbient private var ambient
+
+    public init(_ title: String, action: @escaping () -> Void) {
+        self.title = title
+        self.action = action
+    }
+
+    public var body: some View {
+        Button(action: action) {
+            Text(title)
+                .font(LPTheme.Typography.caption)
+                .foregroundStyle(hovering ? .secondary : .tertiary)
+                .padding(.horizontal, LPTheme.Space.l)
+                .padding(.vertical, LPTheme.Space.xs)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .lpAnimation(LPTheme.Motion.hover, value: hovering)
+        .listRowInsets(LPSidebarLayout.rowInsets)
+        .accessibilityLabel(title)
+    }
+}
+
+// MARK: - LPSidebarFooterButton
+
+/// Unified 28pt sidebar footer pill button used for primary collection creation and Settings entry.
+public struct LPSidebarFooterButton: View {
+    public let title: String
+    public let systemImage: String
+    public var isSelected: Bool
+    public var helpText: String
+    public let action: () -> Void
+
+    @State private var hovering = false
+    @LPAmbient private var ambient
+
+    public init(
+        _ title: String,
+        systemImage: String,
+        isSelected: Bool = false,
+        help: String? = nil,
+        action: @escaping () -> Void
+    ) {
+        self.title = title
+        self.systemImage = systemImage
+        self.isSelected = isSelected
+        self.helpText = help ?? title
+        self.action = action
+    }
+
+    public var body: some View {
+        let shape = RoundedRectangle(cornerRadius: LPTheme.Radius.chip, style: .continuous)
+        Button(action: action) {
+            HStack(spacing: LPTheme.Space.xs) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 11.5, weight: isSelected ? .semibold : .medium))
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(LPTheme.Typography.captionEmphasis)
+                    .lineLimit(1)
+            }
+            .foregroundStyle(
+                isSelected
+                    ? (ambient.eInk ? Color.primary : ambient.accent)
+                    : (hovering ? Color.primary : Color.secondary)
+            )
+            .padding(.horizontal, LPTheme.Space.s)
+            .frame(minHeight: 28)
+            .background(
+                shape.fill(
+                    isSelected
+                        ? ambient.accentSelectionFill
+                        : (hovering ? LPTheme.Surface.hover : Color.clear)
+                )
+            )
+            .overlay(
+                shape.strokeBorder(
+                    ambient.eInk && isSelected ? Color.primary : Color.clear,
+                    lineWidth: 1
+                )
+            )
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
+        .lpAnimation(LPTheme.Motion.hover, value: hovering)
+        .help(helpText)
+        .accessibilityLabel(title)
+        .accessibilityAddTraits(isSelected ? [.isSelected, .isButton] : .isButton)
+    }
+}
+
+// MARK: - LPSidebarFooter
+
+/// Canonical 2-tier sidebar footer shared by all LaPlace desktop apps:
+/// top sync status capsule (`LPSidebarSyncCapsule`) + bottom 28pt utility row
+/// (compact suite switcher emblem + optional primary action + pinned Settings button).
+public struct LPSidebarFooter<SyncContent: View>: View {
+    public let currentApp: LaPlaceSuiteApp
+    public var primaryActionTitle: String?
+    public var primaryActionSystemImage: String
+    public var primaryActionHelp: String?
+    public var onPrimaryAction: (() -> Void)?
+    public var isSettingsSelected: Bool
+    public var settingsHelp: String
+    public var useLocalizedAppNames: Bool
+    public let onOpenSettings: () -> Void
+    private let syncContent: SyncContent
+
+    public init(
+        currentApp: LaPlaceSuiteApp,
+        primaryActionTitle: String? = nil,
+        primaryActionSystemImage: String = "plus",
+        primaryActionHelp: String? = nil,
+        onPrimaryAction: (() -> Void)? = nil,
+        isSettingsSelected: Bool,
+        settingsHelp: String = "设置 (⌘,)",
+        useLocalizedAppNames: Bool = false,
+        onOpenSettings: @escaping () -> Void,
+        @ViewBuilder syncContent: () -> SyncContent
+    ) {
+        self.currentApp = currentApp
+        self.primaryActionTitle = primaryActionTitle
+        self.primaryActionSystemImage = primaryActionSystemImage
+        self.primaryActionHelp = primaryActionHelp
+        self.onPrimaryAction = onPrimaryAction
+        self.isSettingsSelected = isSettingsSelected
+        self.settingsHelp = settingsHelp
+        self.useLocalizedAppNames = useLocalizedAppNames
+        self.onOpenSettings = onOpenSettings
+        self.syncContent = syncContent()
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: LPTheme.Space.s) {
+            syncContent
+
+            HStack(spacing: LPTheme.Space.xs) {
+                let hasPrimaryAction = primaryActionTitle != nil && onPrimaryAction != nil
+                LPAppSwitcherMenu(
+                    currentApp: currentApp,
+                    showsLabel: !hasPrimaryAction,
+                    showsChevron: false,
+                    useLocalizedNames: useLocalizedAppNames,
+                    popoverEdge: .top
+                )
+
+                if let primaryActionTitle, let onPrimaryAction {
+                    LPSidebarFooterButton(
+                        primaryActionTitle,
+                        systemImage: primaryActionSystemImage,
+                        isSelected: false,
+                        help: primaryActionHelp ?? primaryActionTitle,
+                        action: onPrimaryAction
+                    )
+                }
+
+                Spacer(minLength: 0)
+
+                LPSidebarFooterButton(
+                    "设置",
+                    systemImage: "gearshape",
+                    isSelected: isSettingsSelected,
+                    help: settingsHelp,
+                    action: onOpenSettings
+                )
+                .layoutPriority(1)
+            }
+        }
+        .padding(.horizontal, LPTheme.Space.m)
+        .padding(.top, LPTheme.Space.s)
+        .padding(.bottom, LPTheme.Space.m)
     }
 }

@@ -103,7 +103,7 @@ Package location: `apple/Package.swift` (`swift-tools-version: 6.2`, `.macOS(.v2
 ### Chrome (`Chrome/`)
 - **`LPGlass.swift`**: `.lpGlass(in:tint:interactive:)`, `.lpGlassCapsule(tint:interactive:)`, `.lpGlassRounded(radius:tint:interactive:)`, `LPGlassCapsule`, `LPGlassPanel`.
 - **`LPToast.swift`**: `LPToastKind`, `LPToastMessage`, `LPToastManager`, `LPToastCapsule`, `LPToastOverlay`.
-- **`LPSidebar.swift`**: `LPNavIcon`, `LPSidebarRow`, `LPSidebarGroupHeader`, `LPSidebarSyncCapsule`.
+- **`LPSidebar.swift`**: `LPSidebarLayout`, `LPNavIcon`, `LPSidebarRow`, `LPSidebarGroupHeader`, `LPSidebarEmptyActionRow`, `LPSidebarSyncCapsule`, `LPSidebarFooterButton`, `LPSidebarFooter`.
 - **`LPCommandPalette.swift`**: `LPCommandPaletteOverlay`.
 - **`LPAppSwitcher.swift`**: `LaPlaceSuiteApp`, `LaPlaceEmblemMark`, `LaPlaceEmblemView`, `LPAppSwitcherMenu`.
 

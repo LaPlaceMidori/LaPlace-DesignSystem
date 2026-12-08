@@ -182,7 +182,9 @@ public struct LaPlaceEmblemView: View {
 public struct LPAppSwitcherMenu: View {
     public let currentApp: LaPlaceSuiteApp
     public var showsLabel: Bool
+    public var showsChevron: Bool
     public var useLocalizedNames: Bool
+    public var popoverEdge: Edge
     public var onSelect: ((LaPlaceSuiteApp) -> Void)?
 
     @State private var isPresented = false
@@ -192,12 +194,16 @@ public struct LPAppSwitcherMenu: View {
     public init(
         currentApp: LaPlaceSuiteApp,
         showsLabel: Bool = true,
+        showsChevron: Bool = true,
         useLocalizedNames: Bool = true,
+        popoverEdge: Edge = .top,
         onSelect: ((LaPlaceSuiteApp) -> Void)? = nil
     ) {
         self.currentApp = currentApp
         self.showsLabel = showsLabel
+        self.showsChevron = showsChevron
         self.useLocalizedNames = useLocalizedNames
+        self.popoverEdge = popoverEdge
         self.onSelect = onSelect
     }
 
@@ -209,21 +215,25 @@ public struct LPAppSwitcherMenu: View {
         Button {
             isPresented.toggle()
         } label: {
-            HStack(spacing: LPTheme.Space.s) {
+            let compact = showsLabel && !showsChevron
+            HStack(spacing: compact ? 6 : LPTheme.Space.s) {
                 LaPlaceEmblemView(size: 20, tint: currentApp.accentColor)
 
                 if showsLabel {
                     Text(label(for: currentApp))
-                        .font(LPTheme.Typography.calloutEmphasis)
+                        .font(compact ? .system(size: 12, weight: .semibold) : LPTheme.Typography.calloutEmphasis)
                         .foregroundStyle(.primary)
                         .lineLimit(1)
 
-                    Image(systemName: "chevron.up.chevron.down")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundStyle(.tertiary)
+                    if showsChevron {
+                        Image(systemName: "chevron.up.chevron.down")
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(.tertiary)
+                    }
                 }
             }
-            .padding(.horizontal, showsLabel ? LPTheme.Space.s : LPTheme.Space.xs)
+            .padding(.leading, (showsLabel && showsChevron) ? LPTheme.Space.s : LPTheme.Space.xs)
+            .padding(.trailing, showsLabel ? (showsChevron ? LPTheme.Space.s : 6) : LPTheme.Space.xs)
             .frame(minHeight: 28)
             .background(
                 RoundedRectangle(cornerRadius: LPTheme.Radius.chip, style: .continuous)
@@ -236,7 +246,7 @@ public struct LPAppSwitcherMenu: View {
         .lpAnimation(LPTheme.Motion.hover, value: hovering)
         .help("切换 LaPlace 套件应用")
         .accessibilityLabel("LaPlace 应用切换器，当前为 \(label(for: currentApp))")
-        .popover(isPresented: $isPresented, arrowEdge: .bottom) {
+        .popover(isPresented: $isPresented, arrowEdge: popoverEdge) {
             switcherPopover
         }
     }

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -246,6 +247,7 @@ fun LaPlaceAIAssistantCard(
     icon: ImageVector? = null,
     isError: Boolean = false,
     trailing: (@Composable () -> Unit)? = null,
+    contentPadding: PaddingValues = PaddingValues(LaPlaceSpacing.lg),
     content: @Composable ColumnScope.() -> Unit
 ) {
     val tokens = LocalLaPlaceTokens.current
@@ -253,6 +255,11 @@ fun LaPlaceAIAssistantCard(
         tokens.isEInk -> tokens.surfaceCanvas
         isError -> tokens.danger.copy(alpha = if (tokens.isDark) 0.16f else 0.10f)
         else -> tokens.surfaceCard
+    }
+    val borderStroke = when {
+        tokens.isEInk -> BorderStroke(1.25.dp, tokens.hairline)
+        isError -> BorderStroke(0.8.dp, tokens.danger.copy(alpha = if (tokens.isDark) 0.45f else 0.30f))
+        else -> BorderStroke(0.6.dp, tokens.hairline.copy(alpha = if (tokens.isDark) 0.80f else 0.85f))
     }
     val iconTint = when {
         tokens.isEInk -> tokens.textPrimary
@@ -263,7 +270,9 @@ fun LaPlaceAIAssistantCard(
     LaPlaceCard(
         modifier = modifier.fillMaxWidth(),
         containerColor = containerColor,
-        shape = RoundedCornerShape(LaPlaceRadius.Card)
+        shape = RoundedCornerShape(LaPlaceRadius.Card),
+        border = borderStroke,
+        contentPadding = contentPadding
     ) {
         if (!title.isNullOrBlank() || icon != null || trailing != null) {
             Row(

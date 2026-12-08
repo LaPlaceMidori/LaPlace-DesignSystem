@@ -17,6 +17,11 @@ let package = Package(
         .target(
             name: "LaPlaceUI",
             path: "Sources/LaPlaceUI"
+        ),
+        .testTarget(
+            name: "LaPlaceUITests",
+            dependencies: ["LaPlaceUI"],
+            path: "Tests/LaPlaceUITests"
         )
     ],
     swiftLanguageModes: [.v5]
